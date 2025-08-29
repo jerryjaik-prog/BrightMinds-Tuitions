@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BriGhtMinDs TuiTions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <style>
+    body {
+      background: #fff;
+      min-height: 100vh;
+      color: #111;
+      margin: 0;
+      padding-bottom: 70px; /* Footer space */
+    }
+    .custom-header {
+      background: linear-gradient(to right, #0a71ee, #20c2ff);
+      padding: 20px 0;
+      box-shadow: 0 4px 20px #1b90ff33;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1050;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 30px;
+      padding-right: 20px;
+    }
+    .site-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.6rem;
+      color: #fff;
+      letter-spacing: 3px;
+      font-weight: 900;
+      text-shadow: 0 6px 40px #20ccffbd, 0 0px 8px #035ca6c2;
+      animation: floatTitle 3s infinite ease-in-out alternate;
+      white-space: nowrap;
+    }
+    @keyframes floatTitle {
+      0% { transform: translateY(0px);}
+      100% { transform: translateY(-15px);}
+    }
+    .icon-3d {
+      background: linear-gradient(145deg, #0e5cb8, #41e5f8);
+      box-shadow: 0 6px 24px 0 #0fa3e5a4, 0 2px 20px 4px #015b7729 inset;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      color: #fff;
+      font-size: 1.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 8px;
+      transition: all .25s;
+      border: none;
+      position: relative;
+      animation: floatIcon 4s infinite cubic-bezier(.42,0,.58,1) alternate;
+      cursor: pointer;
+      user-select:none;
+    }
+    .icon-3d:hover {
+      box-shadow: 0 12px 38px #00152470;
+      transform: translateY(-10px) scale(1.12);
+      color: #ffe245;
+      background: linear-gradient(145deg, #41e5f8, #1a33c0);
+    }
+    @keyframes floatIcon {
+      0% { transform: translateY(0px);}
+      100% { transform: translateY(-18px);}
+    }
+    .navbar-nav {
+      display: flex;
+      align-items: center;
+    }
+    .dropdown-menu {
+      background: #1a355eeb;
+      color: #fff;
+      border-radius: 14px;
+    }
+    .dropdown-menu .dropdown-item:hover {
+      background: #186fa7;
+      color: #fff;
+    }
+    .notice-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: red;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: bold;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      text-align: center;
+      line-height: 18px;
+      box-shadow: 0 0 6px #d10000;
+      pointer-events: none;
+    }
+    .logo-container {
+      margin: 110px auto 30px auto; /* Below fixed header */
+      text-align: center;
+      user-select:none;
+    }
+    .logo-container img {
+      max-height: 110px;
+      box-shadow: 0 4px 16px #2223;
+      background: #fff;
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .main-content {
+      background: #13294b;
+      border-radius: 22px;
+      box-shadow: 0 4px 34px #03307544;
+      color: #FFD700 !important;
+      padding: 36px 30px 48px 30px;
+      margin: 0 auto 40px auto;
+      max-width: 820px;
+      text-align: center;
+      user-select:none;
+    }
+    .main-content h2 {
+      color: #FFD700 !important;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+    .main-content p {
+      font-size: 1.18rem;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+    .manager-signature {
+      font-style: italic;
+      font-weight: 600;
+      margin-top: 24px;
+      color: #fae262;
+      user-select:none;
+      font-size: 1.14rem;
+    }
+    .admin-btn {
+      min-width: 150px;
+      background: linear-gradient(90deg, #f90c68 25%, #e05942 100%);
+      border: none;
+      border-radius: 18px;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 8px 34px #e059424d;
+      margin: 10px 8px 16px 0;
+      padding: 10px 20px;
+      font-size: 1.12rem;
+      transition: 0.15s;
+      cursor: pointer;
+      user-select:none;
+    }
+    .admin-btn:hover {
+      background: linear-gradient(90deg, #e05942 10%, #f90c68 95%);
+      transform: scale(1.05);
+    }
+    .footer {
+      background: linear-gradient(90deg, #fff200 20%, #ff6315 100%);
+      color: #111010;
+      padding: 18px;
+      font-weight: 500;
+      font-size: 1.07rem;
+      text-align: center;
+      position: fixed;
+      width: 100vw;
+      bottom: 0;
+      left: 0;
+      z-index: 1060;
+      user-select:none;
+    }
+    .modal-content {
+      background: #0a233c;
+      color: #eee;
+      border-radius: 16px;
+      box-shadow: 0 0 44px #1380b655;
+    }
+    .modal-header {
+      border-bottom: 2px solid #3ac1e7;
+    }
+    label { font-weight: 500; }
+    /* Scrollable lists in admin */
+    .admin-list {
+      max-height: 280px;
+      overflow-y: auto;
+      padding-left: 0;
+      list-style: none;
+      margin-top: 15px;
+      font-size: 1.05rem;
+      user-select:none;
+    }
+    .admin-list li {
+      padding: 8px 10px;
+      border-bottom: 1px solid #444b5b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .admin-list li button {
+      margin-left: 12px;
+      font-size: 0.85rem;
+      padding: 3px 9px;
+    }
+    .admin-list li .small-text {
+      font-size: 0.85rem;
+      color: #ccc;
+      font-style: italic;
+    }
+    @media (max-width: 768px) {
+      .site-title { font-size: 1.42rem; padding-left: 6px; }
+      .icon-3d { width: 44px; height: 44px; font-size: 1.3rem; margin: 0 7px; }
+      .main-content { font-size: 1rem; max-width: 95vw; padding: 25px 6vw; }
+      .footer { font-size: .94rem; padding: 10px; }
+      .logo-container img { max-height: 70px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="custom-header">
+    <span class="site-title floating">BriGhtMinDs TuiTions</span>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="padding:0;">
+      <div class="container-fluid d-flex justify-content-end align-items-center">
+        <ul class="navbar-nav flex-row align-items-center position-relative me-2">
+          <li class="nav-item dropdown me-3">
+            <button class="icon-3d" id="homeDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Home"><i class="fas fa-home"></i></button>
+            <ul class="dropdown-menu" aria-labelledby="homeDropdown">
+              <li><a class="dropdown-item" href="#mainContent">Welcome</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#" onclick="showAdminPanel();">Admin Login</a></li>
+            </ul>
+          </li>
+          <li class="nav-item me-3">
+            <button class="icon-3d" id="exploreCoursesBtn" title="Explore Courses"><i class="fa-solid fa-book-open"></i></button>
+          </li>
+          <li class="nav-item me-3 position-relative">
+            <button class="icon-3d" id="noticesBtn" title="Notices"><i class="fa-solid fa-bell"></i><span id="noticeBadge" class="notice-badge" style="display:none;"></span></button>
+          </li>
+          <li class="nav-item dropdown me-3">
+            <button class="icon-3d" id="contactDropdown" data-bs-toggle="dropdown" aria-haspopup="true" title="Contact"><i class="fa-solid fa-envelope-circle-check"></i></button>
+            <ul class="dropdown-menu" aria-labelledby="contactDropdown">
+              <li><a class="dropdown-item" href="tel:9074058078">Lisha John: <span style="color:#ffe245;">9074058078</span></a></li>
+              <li><a class="dropdown-item" href="tel:7736839457">Jaimon Mathew: <span style="color:#ffe245;">7736839457</span></a></li>
+              <li><a class="dropdown-item" href="mailto:Jerryjaik@gmail.com">Email: <span style="color:#ffe245;">Jerryjaik@gmail.com</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item me-3">
+            <button class="icon-3d" id="parentLoginBtn" title="Parents Login"><i class="fas fa-user-shield"></i></button>
+          </li>
+          <li class="nav-item me-3">
+            <button class="icon-3d" id="studentLoginBtn" title="Student Login"><i class="fas fa-user-graduate"></i></button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Logo -->
+  <div class="logo-container"><img src="logo.jpg" alt="BriGhtMinDs Logo" draggable="false" /></div>
+
+  <!-- Main Content -->
+  <div id="mainContent" class="main-content" role="main" tabindex="-1">
+    <h2>BriGhtMinDs Academy – Where Learning Meets Excellence</h2>
+    <p>
+      Nestled in the heart of Old Post Office Road, North Kumbalanghi, BrightMinds Academy has become a trusted name for nurturing young learners with care and expertise. Under the leadership of Lisha John, and with the dedicated teaching of faculty member Jaimon Mathew, we offer a complete academic foundation from Kindergarten to Class 9. Our special focus on Mathematics and Science ensures that students build a strong base in the subjects that matter most for their future.
+    </p>
+    <p>
+      At BrightMinds Academy, education goes beyond books. With a homely atmosphere, safe environment, and facilities like pure filtered drinking water and experienced, committed staff, every child receives the comfort and confidence they need to thrive. We believe that true education shapes both the mind and character, and we take pride in creating a space where every student feels valued, inspired, and empowered to excel.
+    </p>
+    <div class="manager-signature">- Lisha John,<br>(Manager)</div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal" tabindex="-1" id="adminModal">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <form id="adminLoginForm">
+          <div class="modal-header">
+            <h5 class="modal-title">Admin Login</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <label for="adminUser">Username</label>
+            <input type="text" class="form-control mb-3" id="adminUser" required autocomplete="off" />
+            <label for="adminPass">Password</label>
+            <input type="password" class="form-control mb-3" id="adminPass" required />
+            <div id="adminLoginMessage" style="color:#ffc107;"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="admin-btn">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Admin Panel Modal -->
+  <div class="modal modal-fullscreen" tabindex="-1" id="adminPanelModal">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content" style="background:#232d2d; color:#eee;">
+        <div class="modal-header d-flex justify-content-between align-items-center">
+          <h5 class="modal-title">Admin Panel</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body overflow-auto">
+          <ul class="nav nav-tabs" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="noticesTab" data-bs-toggle="tab" data-bs-target="#tabNotices" type="button" role="tab" aria-controls="tabNotices" aria-selected="true">Manage Notices</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="resourcesTab" data-bs-toggle="tab" data-bs-target="#tabResources" type="button" role="tab" aria-controls="tabResources" aria-selected="false">Resources</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="studentRecordsTab" data-bs-toggle="tab" data-bs-target="#tabStudentRecords" type="button" role="tab" aria-controls="tabStudentRecords" aria-selected="false">Student Records</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="parentManagementTab" data-bs-toggle="tab" data-bs-target="#tabParents" type="button" role="tab" aria-controls="tabParents" aria-selected="false">Parent Management</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="credentialsTab" data-bs-toggle="tab" data-bs-target="#tabCredentials" type="button" role="tab" aria-controls="tabCredentials" aria-selected="false">Credentials</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="homeworkTab" data-bs-toggle="tab" data-bs-target="#tabHomework" type="button" role="tab" aria-controls="tabHomework" aria-selected="false">Homework Uploads</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="deletedInfoTab" data-bs-toggle="tab" data-bs-target="#tabDeletedInfo" type="button" role="tab" aria-controls="tabDeletedInfo" aria-selected="false">Deleted Information</button>
+            </li>
+          </ul>
+          <div class="tab-content mt-3" style="min-height: 50vh;">
+            <!-- Notices Tab -->
+            <div class="tab-pane fade show active" id="tabNotices" role="tabpanel" aria-labelledby="noticesTab">
+              <h5>Add New Notice</h5>
+              <form id="addNoticeForm">
+                <textarea id="noticeText" rows="3" class="form-control mb-3" placeholder="Enter notice text here..." required></textarea>
+                <button type="submit" class="admin-btn">Add Notice</button>
+              </form>
+              <hr />
+              <h5>Current Notices</h5>
+              <ul id="adminNoticeList" class="admin-list"></ul>
+            </div>
+            <!-- Resources Tab -->
+            <div class="tab-pane fade" id="tabResources" role="tabpanel" aria-labelledby="resourcesTab">
+              <h5>Add Resource</h5>
+              <form id="addResourceForm">
+                <div class="mb-3">
+                  <label for="resourceClass" class="form-label">Class (KG to 9)</label>
+                  <select id="resourceClass" class="form-select" required>
+                    <option value="" disabled selected>Select Class</option>
+                    <option>KG</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                    <option>6</option><option>7</option><option>8</option><option>9</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="resourceURL" class="form-label">Resource URL</label>
+                  <input type="url" id="resourceURL" class="form-control" placeholder="https://example.com" />
+                </div>
+                <div class="mb-3">
+                  <label for="resourceDesc" class="form-label">Resource Description</label>
+                  <input type="text" id="resourceDesc" class="form-control" placeholder="Description" required />
+                </div>
+                <button type="submit" class="admin-btn">Add Resource</button>
+              </form>
+              <hr />
+              <h5>Resource Library</h5>
+              <ul id="adminResourceList" class="admin-list"></ul>
+            </div>
+            <!-- Student Records Tab -->
+            <div class="tab-pane fade" id="tabStudentRecords" role="tabpanel" aria-labelledby="studentRecordsTab">
+              <h5>Add Student Record</h5>
+              <form id="addStudentRecordForm">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="studentName" class="form-label">Student Name</label>
+                    <input type="text" id="studentName" class="form-control" placeholder="Full Name" required />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="studentClass" class="form-label">Class</label>
+                    <select id="studentClass" class="form-select" required>
+                      <option value="" disabled selected>Select Class</option>
+                      <option>KG</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                      <option>6</option><option>7</option><option>8</option><option>9</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="admin-btn">Add Student</button>
+              </form>
+              <hr />
+              <h5>Student Records</h5>
+              <ul id="studentRecordList" class="admin-list"></ul>
+            </div>
+            <!-- Parent Management Tab -->
+            <div class="tab-pane fade" id="tabParents" role="tabpanel" aria-labelledby="parentManagementTab">
+              <h5>Manage Parents</h5>
+              <form id="parentManagementForm" class="mb-3">
+                <div class="mb-3">
+                  <label for="parentName" class="form-label">Parent Name</label>
+                  <input type="text" id="parentName" class="form-control" placeholder="Parent Name" required />
+                </div>
+                <div class="mb-3">
+                  <label for="parentLoginID" class="form-label">Parent Login ID</label>
+                  <input type="text" id="parentLoginID" class="form-control" placeholder="e.g. LX01" required />
+                </div>
+                <div class="mb-3">
+                  <label for="parentPassword" class="form-label">Password</label>
+                  <input type="password" id="parentPassword" class="form-control" placeholder="Password" required />
+                </div>
+                <button type="submit" class="admin-btn">Add Parent</button>
+              </form>
+              <hr />
+              <h5>Parents List</h5>
+              <ul id="parentList" class="admin-list"></ul>
+            </div>
+            <!-- Credentials Tab -->
+            <div class="tab-pane fade" id="tabCredentials" role="tabpanel" aria-labelledby="credentialsTab">
+              <h5>Manage Credentials</h5>
+              <div style="display:flex; flex-wrap:wrap; gap: 24px; margin-top:15px;">
+                <div style="min-width: 320px; max-width: 48%;">
+                  <h6>Student Logins</h6>
+                  <ul id="studentCredentialsList" class="admin-list"></ul>
+                </div>
+                <div style="min-width: 320px; max-width: 48%;">
+                  <h6>Parent Logins</h6>
+                  <ul id="parentCredentialsList" class="admin-list"></ul>
+                </div>
+              </div>
+            </div>
+            <!-- Homework Uploads Tab -->
+            <div class="tab-pane fade" id="tabHomework" role="tabpanel" aria-labelledby="homeworkTab">
+              <h5>Uploaded Homework Assignments</h5>
+              <ul id="homeworkUploadsList" class="admin-list"></ul>
+            </div>
+            <!-- Deleted Information Tab -->
+            <div class="tab-pane fade" id="tabDeletedInfo" role="tabpanel" aria-labelledby="deletedInfoTab">
+              <h5>Deleted Information Logs</h5>
+              <ul id="deletedInfoList" class="admin-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notices Modal -->
+  <div class="modal" tabindex="-1" id="noticesModal">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Notices</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+            id="closeNoticesModal"></button>
+        </div>
+        <div class="modal-body" style="max-height: 400px; overflow-y: auto;">
+          <ul id="noticesListModal" class="list-group list-group-flush"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parent Login Modal -->
+  <div class="modal" tabindex="-1" id="parentLoginModal">
+    <div class="modal-dialog">
+      <form class="modal-content" id="parentLoginForm">
+        <div class="modal-header">
+          <h5 class="modal-title">Parent Login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label>User ID</label>
+            <input type="text" class="form-control" id="parentUser" required autocomplete="off" />
+          </div>
+          <div class="mb-3">
+            <label>Password</label>
+            <input type="password" class="form-control" id="parentPass" required />
+          </div>
+          <div id="parentLoginMessage" style="color: #f9f70f;"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="admin-btn">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Parent Dashboard Modal -->
+  <div class="modal" tabindex="-1" id="parentDashboardModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Parent Dashboard</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="parentDashboardBody">
+          <!-- Content filled dynamically on login -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Login Modal -->
+  <div class="modal" tabindex="-1" id="studentLoginModal">
+    <div class="modal-dialog">
+      <form class="modal-content" id="studentLoginForm">
+        <div class="modal-header">
+          <h5 class="modal-title">Student Login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label>User Name</label>
+            <input type="text" class="form-control" id="studentUser" required autocomplete="off" />
+          </div>
+          <div class="mb-3">
+            <label>Password</label>
+            <input type="password" class="form-control" id="studentPass" required />
+          </div>
+          <div id="studentLoginMessage" style="color: #f9f70f;"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="admin-btn">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Student Dashboard Modal -->
+  <div class="modal" tabindex="-1" id="studentDashboardModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Student Dashboard</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="studentAssignmentForm">
+            <div class="mb-3">
+              <label for="studentAssignmentFile" class="form-label">Upload Assignment</label>
+              <input class="form-control" type="file" id="studentAssignmentFile" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Upload</button>
+          </form>
+          <div id="studentAssignmentUploadStatus" style="margin-top:10px; color: #fee440;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    © JL Technologies | Developed by Jaimon Mathew
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Parent and Student login credentials from user request
+    const parentCredentials = {
+      LX01: { password: "Lxm9Cl", name: "Laxmi", class: "9" },
+      AE02: { password: "AedN18", name: "Aeden", class: "9" },
+      AD03: { password: "Abd141", name: "Abhi Deve", class: "9" },
+      CL04: { password: "Clv87N", name: "Calvin", class: "9" },
+      DN05: { password: "DerBM77", name: "Dereena", class: "8" },
+      SH06: { password: "ShvBM22", name: "Shivada", class: "8" },
+      JA07: { password: "JytBM75", name: "Joyitta", class: "7" },
+      JW08: { password: "Jwl87", name: "Jewel", class: "7" },
+      EN09: { password: "Evn43", name: "Evin", class: "6" },
+      KS10: { password: "Ksh82", name: "Kailas", class: "6" },
+      VS11: { password: "Vign72", name: "Vignesh", class: "6" },
+      SG12: { password: "Sarn90", name: "Sarang", class: "6" },
+      AH13: { password: "Avn84", name: "Avanish", class: "6" },
+      AV14: { password: "Aav09", name: "Aarv", class: "6" },
+      KN15: { password: "Krnth12", name: "Krishna Nath", class: "6" },
+      JT16: { password: "Jtn81", name: "Juan Tereena", class: "6" },
+      BK17: { password: "BLS76", name: "Blake", class: "5" },
+      NV18: { password: "Nvm67", name: "Navami", class: "5" },
+      AE19: { password: "Aine098", name: "Ainone", class: "5" },
+      LR20: { password: "Lrj72", name: "Laxmi Raj", class: "5" },
+      JN21: { password: "JuN213", name: "Juan", class: "4" },
+      VN23: { password: "VdnaJn1", name: "Veda Nanda", class: "4" },
+      SN24: { password: "Srn84Da", name: "Srinanda", class: "4" },
+      AL25: { password: "AeLk87R", name: "Aiden Luke", class: "4" },
+      DVN26: { password: "DvN7A", name: "Devananda", class: "4" },
+      AT27: { password: "Abst84A", name: "Abishita", class: "4" }
+    };
+
+    const studentCredentials = {
+      "Laxmi": "LX019", "Aeden": "AE029", "Abhi Deve": "AD039", "Calvin": "CL049", "Dereena": "DN058",
+      "Shivada": "SH068", "Joyitta": "JA077", "Jewel": "JW087", "Evin": "EN096", "Kailas": "KS106",
+      "Vignesh": "VS116", "Sarang": "SG126", "Avanish": "AH136", "Aarv": "AV146", "Krishna Nath": "KN156",
+      "Dereeta": "DN056", "Juan Tereena": "JT166", "Blake": "BK176", "Navami": "NV185", "Ainone": "AE195",
+      "Laxmi Raj": "LR205", "Juan": "JN214", "Sri Parvati": "SP224", "Veda Nanda": "VN234", "Srinanda": "SN244",
+      "Aiden Luke": "AL254", "Beck": "BK174", "Aaradhya": "AE021", "Martha": "AL251", "Hywel": "BK171",
+      "Devananda": "DVN261", "Abishita": "AT271"
+    };
+
+    // Admin credentials
+    const adminUser = "admin";
+    const adminPass = "adminpass";
+
+    // Notices Data Store
+    let notices = ["School reopening on June 1st, 2025."];
+    let isNewNotice = notices.length > 0;
+
+    // Resources Array
+    let resources = [];
+
+    // Student Records Array
+    let studentRecords = [];
+
+    // Parents Array
+    let parents = Object.entries(parentCredentials).map(([id, obj]) => ({ id, name: obj.name, password: obj.password }));
+
+    // Deleted Records Storage
+    let deletedRecords = [];
+
+    // Homework Uploads per student
+    let homeworkUploads = {};
+
+    // Utility to update Notice Icon Badge
+    function updateNoticeBadge() {
+      const badge = document.getElementById('noticeBadge');
+      if (isNewNotice) {
+        badge.style.display = 'block';
+        badge.textContent = notices.length;
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+    // Show Notices Modal with current notices
+    document.getElementById('noticesBtn').addEventListener('click', () => {
+      const list = document.getElementById('noticesListModal');
+      list.innerHTML = "";
+      notices.forEach((n, i) => {
+        const li = document.createElement('li');
+        li.className = "list-group-item";
+        li.textContent = n;
+        list.appendChild(li);
+      });
+      isNewNotice = false;
+      updateNoticeBadge();
+      new bootstrap.Modal(document.getElementById('noticesModal')).show();
+    });
+
+    // Admin Login & Panel Logic
+    document.getElementById('adminLoginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const user = document.getElementById('adminUser').value.trim();
+      const pass = document.getElementById('adminPass').value.trim();
+      if(user === adminUser && pass === adminPass) {
+        document.getElementById('adminLoginMessage').textContent = "";
+        new bootstrap.Modal(document.getElementById('adminPanelModal')).show();
+        bootstrap.Modal.getInstance(document.getElementById('adminModal')).hide();
+        refreshAdminPanel();
+      } else {
+        document.getElementById('adminLoginMessage').textContent = "Invalid admin credentials.";
+      }
+    });
+    // Show Admin Login Modal
+    function showAdminPanel() {
+      new bootstrap.Modal(document.getElementById('adminModal')).show();
+    }
+
+    // Refresh Admin Panel UI
+    function refreshAdminPanel() {
+      // Notices
+      const noticeList = document.getElementById('adminNoticeList');
+      noticeList.innerHTML = "";
+      notices.forEach((notice, i) => {
+        const li = document.createElement('li');
+        li.className = "d-flex justify-content-between align-items-center";
+        li.textContent = notice;
+        const delBtn = document.createElement('button');
+        delBtn.innerText = "Delete";
+        delBtn.className = "btn btn-danger btn-sm ms-2";
+        delBtn.addEventListener('click', () => {
+          if(confirm("Delete this notice?")) {
+            deletedRecords.push({type:"Notice", content: notices[i]});
+            notices.splice(i, 1);
+            refreshAdminPanel();
+            updateNoticeBadge();
+          }
+        });
+        li.appendChild(delBtn);
+        noticeList.appendChild(li);
+      });
+
+      // Resources
+      const resourceList = document.getElementById('adminResourceList');
+      resourceList.innerHTML = "";
+      resources.forEach((res,i) => {
+        const li= document.createElement('li');
+        li.className = "d-flex justify-content-between align-items-center";
+        li.innerHTML= `<span><b>Class ${res.class}</b>: ${res.desc} - <a href="${res.url}" target="_blank" rel="noopener noreferrer">${res.url}</a></span>`;
+        const delBtn= document.createElement('button');
+        delBtn.innerText= "Delete";
+        delBtn.className = "btn btn-danger btn-sm ms-2";
+        delBtn.addEventListener('click', () => {
+          if(confirm("Delete this resource?")) {
+            deletedRecords.push({type:"Resource", content: resources[i]});
+            resources.splice(i, 1);
+            refreshAdminPanel();
+          }
+        });
+        li.appendChild(delBtn);
+        resourceList.appendChild(li);
+      });
+
+      // Student Records
+      const studentRecList= document.getElementById('studentRecordList');
+      studentRecList.innerHTML="";
+      studentRecords.forEach((stu,i) => {
+        const li= document.createElement('li');
+        li.className= "d-flex justify-content-between align-items-center";
+        li.innerHTML= `<span>${stu.name} - Class ${stu.class}</span>`;
+        const delBtn= document.createElement('button');
+        delBtn.innerText= "Delete";
+        delBtn.className= "btn btn-danger btn-sm ms-2";
+        delBtn.addEventListener('click', () => {
+          if(confirm("Delete this student record?")) {
+            deletedRecords.push({type:"Student", content: studentRecords[i]});
+            studentRecords.splice(i, 1);
+            refreshAdminPanel();
+          }
+        });
+        li.appendChild(delBtn);
+        studentRecList.appendChild(li);
+      });
+
+      // Parents List
+      const parentListElem = document.getElementById('parentList');
+      parentListElem.innerHTML = "";
+      parents.forEach((par,i) => {
+        const li = document.createElement('li');
+        li.className="d-flex justify-content-between align-items-center";
+        li.innerHTML = `<span>${par.name} (ID: ${par.id})</span>`;
+        const delBtn = document.createElement('button');
+        delBtn.textContent = "Delete";
+        delBtn.className = "btn btn-danger btn-sm ms-2";
+        delBtn.onclick = () => {
+          if(confirm("Delete this parent?")) {
+            deletedRecords.push({type:"Parent", content: parents[i]});
+            parents.splice(i,1);
+            refreshAdminPanel();
+          }
+        };
+        li.appendChild(delBtn);
+        parentListElem.appendChild(li);
+      });
+
+      // Credentials Lists
+      const studentCredList = document.getElementById('studentCredentialsList');
+      studentCredList.innerHTML="";
+      Object.entries(studentCredentials).forEach(([user, pass])=>{
+        const li = document.createElement('li');
+        li.textContent = `${user}: ${pass}`;
+        studentCredList.appendChild(li);
+      });
+
+      const parentCredList = document.getElementById('parentCredentialsList');
+      parentCredList.innerHTML="";
+      Object.entries(parentCredentials).forEach(([id, obj])=>{
+        const li = document.createElement('li');
+        li.textContent = `${id}: ${obj.password}`;
+        parentCredList.appendChild(li);
+      });
+
+      // Homework uploads
+      const homeworkList = document.getElementById('homeworkUploadsList');
+      homeworkList.innerHTML = "";
+      if(Object.keys(homeworkUploads).length === 0){
+        homeworkList.innerHTML = "<li>No homework uploaded yet.</li>";
+      } else {
+        Object.entries(homeworkUploads).forEach(([stu, files])=>{
+          files.forEach(file=>{
+            const li = document.createElement('li');
+            li.textContent = `${stu}: ${file.filename} at ${file.timestamp}`;
+            homeworkList.appendChild(li);
+          });
+        });
+      }
+
+      // Deleted Info
+      const deletedList = document.getElementById('deletedInfoList');
+      deletedList.innerHTML = "";
+      if(deletedRecords.length === 0){
+        deletedList.innerHTML = "<li>No deleted records logged.</li>";
+      } else {
+        deletedRecords.forEach((item,idx) => {
+          const li = document.createElement('li');
+          li.textContent= `[${item.type}] ${JSON.stringify(item.content)}`;
+          deletedList.appendChild(li);
+        });
+      }
+    }
+
+    // Notice Form handling
+    document.getElementById('addNoticeForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const text = document.getElementById('noticeText').value.trim();
+      if(text.length === 0) return;
+      notices.unshift(text);
+      isNewNotice = true;
+      document.getElementById('noticeText').value = "";
+      refreshAdminPanel();
+      updateNoticeBadge();
+    });
+
+    // Resource Form handling
+    document.getElementById('addResourceForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const cls = document.getElementById('resourceClass').value;
+      const url = document.getElementById('resourceURL').value.trim();
+      const desc = document.getElementById('resourceDesc').value.trim();
+      if(cls && url && desc){
+        resources.unshift({class: cls, url, desc});
+        document.getElementById('resourceClass').value = "";
+        document.getElementById('resourceURL').value = "";
+        document.getElementById('resourceDesc').value = "";
+        refreshAdminPanel();
+        alert('Resource added successfully!');
+      }
+    });
+
+    // Student Record Form handling
+    document.getElementById('addStudentRecordForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const cls = document.getElementById('studentClass').value;
+      if(name && cls){
+        studentRecords.unshift({name, class: cls});
+        document.getElementById('studentName').value = "";
+        document.getElementById('studentClass').value = "";
+        refreshAdminPanel();
+        alert("Student record added.");
+      }
+    });
+
+    // Parent Management Form handling
+    document.getElementById('parentManagementForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('parentName').value.trim();
+      const id = document.getElementById('parentLoginID').value.trim().toUpperCase();
+      const pass = document.getElementById('parentPassword').value.trim();
+      if(name && id && pass){
+        parents.unshift({name, id, password: pass});
+        parentCredentials[id] = {name, password: pass};
+        document.getElementById('parentName').value = "";
+        document.getElementById('parentLoginID').value = "";
+        document.getElementById('parentPassword').value = "";
+        refreshAdminPanel();
+        alert("Parent added.");
+      }
+    });
+
+    // Parent Login Logic
+    document.getElementById('parentLoginBtn').addEventListener('click', () => {
+      document.getElementById('parentLoginForm').reset();
+      document.getElementById('parentLoginMessage').textContent = "";
+      new bootstrap.Modal(document.getElementById('parentLoginModal')).show();
+    });
+    document.getElementById('parentLoginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const userID = document.getElementById('parentUser').value.trim().toUpperCase();
+      const pass = document.getElementById('parentPass').value.trim();
+      if(parentCredentials[userID] && parentCredentials[userID].password === pass) {
+        bootstrap.Modal.getInstance(document.getElementById('parentLoginModal')).hide();
+        showParentDashboard(userID);
+      } else {
+        document.getElementById('parentLoginMessage').textContent = "Invalid User ID or Password.";
+      }
+    });
+
+    // Show Parent Dashboard
+    function showParentDashboard(userID){
+      const parent = parentCredentials[userID];
+      const stuName = parent?.name || "Unknown";
+      const dashboardBody = document.getElementById('parentDashboardBody');
+      // Dummy performance and attendance for demo; you can store/manage real data similarly
+      const performance = "Strong performance overall.";
+      const attendance = "98% attendance record.";
+      dashboardBody.innerHTML = `
+        <h5>Student Name: ${stuName}</h5>
+        <p><b>Performance Evaluation:</b> ${performance}</p>
+        <p><b>Attendance:</b> ${attendance}</p>
+        <p>Contact management for detailed reports.</p>
+      `;
+      new bootstrap.Modal(document.getElementById('parentDashboardModal')).show();
+    }
+
+    // Student Login Logic
+    document.getElementById('studentLoginBtn').addEventListener('click', () => {
+      document.getElementById('studentLoginForm').reset();
+      document.getElementById('studentLoginMessage').textContent = "";
+      new bootstrap.Modal(document.getElementById('studentLoginModal')).show();
+    });
+    document.getElementById('studentLoginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const username = document.getElementById('studentUser').value.trim();
+      const pass = document.getElementById('studentPass').value.trim();
+      if(studentCredentials[username] && studentCredentials[username] === pass) {
+        bootstrap.Modal.getInstance(document.getElementById('studentLoginModal')).hide();
+        showStudentDashboard(username);
+      } else {
+        document.getElementById('studentLoginMessage').textContent = "Invalid username or password.";
+      }
+    });
+
+    // Show Student Dashboard with assignment upload form
+    function showStudentDashboard(username){
+      const studentDashboard = new bootstrap.Modal(document.getElementById('studentDashboardModal'));
+      document.getElementById('studentAssignmentForm').dataset.studentUsername = username;
+      document.getElementById('studentAssignmentUploadStatus').textContent = "";
+      studentDashboard.show();
+    }
+
+    // Handle Student Assignment Upload
+    document.getElementById('studentAssignmentForm').addEventListener('submit', e =>{
+      e.preventDefault();
+      const fileInput = document.getElementById('studentAssignmentFile');
+      const file = fileInput.files[0];
+      const username = e.target.dataset.studentUsername;
+      if(!file || !username) return alert("Select a file to upload.");
+      if(!homeworkUploads[username]) homeworkUploads[username] = [];
+      homeworkUploads[username].push({filename: file.name, timestamp: new Date().toLocaleString()});
+      fileInput.value = "";
+      document.getElementById('studentAssignmentUploadStatus').textContent = `Uploaded assignment: ${file.name}`;
+      refreshAdminPanel();
+    });
+
+    // Setup Explore Courses Alert
+    document.getElementById('exploreCoursesBtn').addEventListener('click', () => {
+      alert("Classes are available for KG to Class 9th.");
+    });
+
+    // Initial page load UI updates
+    document.addEventListener('DOMContentLoaded', () => {
+      updateNoticeBadge();
+    });
+  </script>
+</body>
+</html>
